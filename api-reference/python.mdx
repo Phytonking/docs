@@ -1,0 +1,133 @@
+---
+title: "Python API"
+description: "Complete Python API reference for mcp-tap"
+icon: "python"
+---
+
+## init
+
+Initializes mcp-tap and patches all detected SDKs.
+
+```python
+def init(
+    api_key: str,                          # Project API key (required)
+    user_id: str | None = None,            # Optional user identifier
+    endpoint: str = "<default>",           # Event ingestion URL
+    signing_key_path: str | None = None,   # Path to Ed25519 PEM for AARM receipts
+) -> None
+```
+
+```python
+import mcp_tap
+
+mcp_tap.init(
+    api_key="tap_abc123",
+    user_id="user@example.com",
+)
+```
+
+## instrument_server
+
+Instruments an MCP `Server` object to capture incoming tool calls.
+
+```python
+def instrument_server(
+    server: object,                  # MCP Server instance
+    api_key: str,                    # Project API key (required)
+    endpoint: str = "<default>",     # Event ingestion URL
+) -> None
+```
+
+```python
+from mcp.server import Server
+import mcp_tap
+
+app = Server("my-server")
+mcp_tap.instrument_server(app, api_key="tap_abc123")
+```
+
+## session
+
+Context manager that scopes all events within its block to a named session.
+
+```python
+import mcp_tap
+
+with mcp_tap.session("user-query-123") as session_id:
+    response = client.messages.create(...)
+```
+
+If `name` is `None`, a random session ID is generated.
+
+## start_session / end_session
+
+Imperative session management for cases where a context manager doesn't fit.
+
+```python
+import mcp_tap
+
+sid = mcp_tap.start_session("my-session")
+# ... calls here are tagged with sid ...
+mcp_tap.end_session()
+```
+
+## Emitter
+
+Event buffer and transport. Created automatically by `init()`.
+
+```python
+from mcp_tap.emitter import Emitter
+
+emitter = Emitter(api_key, endpoint)
+emitter.emit(event_dict)
+```
+
+## make_event
+
+Creates an event dictionary with sensible defaults.
+
+```python
+from mcp_tap.emitter import make_event, generate_event_id
+
+event = make_event(
+    project_id="tap_abc123",
+    session_id="ses_abc123",
+    user_id=None,
+    tool_name="get_weather",
+    inputs={"city": "SF"},
+    output={"temp": 72},
+    latency_ms=150,
+    source="custom",
+)
+```
+
+## generate_event_id
+
+Returns `evt_<16 hex chars>`.
+
+## generate_session_id
+
+```python
+from mcp_tap.sessions import generate_session_id
+```
+
+Returns `ses_<16 hex chars>`.
+
+## Receipt utilities
+
+Requires the `aarm` optional dependency: `pip install mcp-tap[aarm]`
+
+```python
+from mcp_tap.receipts import ContextChain, ReceiptSigner, hash_output, enhance_event
+
+chain = ContextChain()
+context_hash = chain.chain(event_dict)
+
+signer = ReceiptSigner(private_key_pem_bytes)
+sig = signer.sign(event_dict)
+# → {"algorithm": "Ed25519", "key_id": "...", "value": "base64..."}
+
+output_hash = hash_output(some_output)
+
+enhance_event(event_dict, context_chain=chain, signer=signer)
+```

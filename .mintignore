@@ -5,3 +5,7 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# Non-docs files
+AGENTS.md
+developer-guide.md

@@ -1,97 +1,52 @@
 ---
 title: "Introduction"
-description: "Welcome to the new home for your documentation"
+description: "One-line observability for LLM and MCP tool calls"
 ---
 
-## Setting up
+mcp-tap is an observability SDK that captures every LLM and MCP tool call from your application and sends it to a dashboard. It ships as two libraries — **TypeScript** (`mcp-tap` on npm) and **Python** (`mcp-tap` on PyPI) — with identical feature sets.
 
-Get your documentation site up and running in minutes.
+Call `init()` with your API key, and mcp-tap automatically intercepts calls to Anthropic, OpenAI, MCP, Composio, and HTTP requests to known AI APIs.
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+## Integration paths
 
-## Make it yours
+mcp-tap supports three ways to capture tool calls. Choose the path that fits your setup.
 
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<Columns cols={3}>
+  <Card title="SDK patching" icon="wand-magic-sparkles" href="/guides/sdk-patching">
+    `init()` monkey-patches installed AI SDKs. Best for application code that calls LLM/tool APIs directly.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Server instrumentation" icon="server" href="/guides/server-instrumentation">
+    `instrumentServer()` wraps MCP Server request handlers. Best for MCP server authors.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Stdio proxy" icon="terminal" href="/guides/stdio-proxy">
+    The `mcp-tap` CLI sits between an MCP client and server. Best for IDE integrations and zero-code monitoring.
   </Card>
 </Columns>
 
-## Create beautiful pages
-
-Everything you need to create world-class documentation.
+## Get started
 
 <Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+  <Card title="Installation" icon="download" href="/installation">
+    Install mcp-tap for TypeScript or Python.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Add observability to your app in two lines of code.
   </Card>
 </Columns>
 
-## Need inspiration?
+## Learn more
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Columns cols={2}>
+  <Card title="Sessions" icon="layer-group" href="/guides/sessions">
+    Group related events with automatic or explicit session tracking.
+  </Card>
+  <Card title="AARM receipts" icon="shield-halved" href="/guides/aarm-receipts">
+    Tamper-evident audit trails with cryptographic signing.
+  </Card>
+  <Card title="Event schema" icon="table" href="/reference/event-schema">
+    Full specification of the TapEvent data model.
+  </Card>
+  <Card title="Configuration" icon="sliders" href="/reference/configuration">
+    Environment variables, endpoints, and custom hosting.
+  </Card>
+</Columns>
